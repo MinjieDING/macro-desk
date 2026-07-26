@@ -1,4 +1,4 @@
-# Macro Desk
+﻿# Macro Desk
 
 Cursor Agent Skill：按中国宏观数据发布节奏，自动起草：
 
@@ -27,6 +27,18 @@ Cursor Agent Skill：按中国宏观数据发布节奏，自动起草：
 - 在线预览（启用 Pages 后）：https://minjieding.github.io/macro-desk/showcase/
 
 这是 macro-desk 技能的工作样例。
+
+## 问答 Agent 入口
+
+本地网页聊天入口（需启动后端）：见本仓库 [`agent/`](./agent/)。
+
+```powershell
+cd agent\backend
+pip install -r requirements.txt
+uvicorn app:app --reload --host 127.0.0.1 --port 8787
+```
+
+打开 http://127.0.0.1:8787/ ，可直接问「今日宏观」「写 CPI 点评」。
 
 ## 快速安装
 
@@ -119,3 +131,4 @@ macro-desk/
 ## License
 
 [MIT](LICENSE)
+
