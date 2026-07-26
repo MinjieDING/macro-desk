@@ -21,7 +21,7 @@ Cursor Agent Skill：按中国宏观数据发布节奏，自动起草：
 
 ## 样本展厅
 
-按体裁分类的宏观研究样本站：
+按体裁分类的宏观研究样本站（样本期：2025年6月～2026年7月初）：
 
 - 仓库内路径：[`showcase/`](./showcase/)
 - 在线预览（启用 Pages 后）：https://minjieding.github.io/macro-desk/showcase/
