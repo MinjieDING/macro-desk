@@ -43,7 +43,6 @@ function mdLite(md) {
     }
     if (line.startsWith("*") && line.endsWith("*")) {
       closeUl();
-      html += `<p class="byline">${escapeHtml(line.replace(/^\*|\*$/g, ""))}</p>`;
       continue;
     }
     closeUl();
@@ -78,9 +77,9 @@ function filtered() {
   const q = $("q").value.trim().toLowerCase();
   const genre = $("genre").value;
   const region = $("region").value;
-  const mergedOnly = $("mergedOnly").checked;
+  const featuredOnly = $("featuredOnly").checked;
   return state.reports.filter((r) => {
-    if (mergedOnly && !r.merged) return false;
+    if (featuredOnly && !r.featured) return false;
     if (genre && r.genre !== genre) return false;
     if (region && r.region !== region) return false;
     if (!q) return true;
@@ -95,7 +94,7 @@ function renderList() {
   const list = $("list");
   list.innerHTML = "";
   if (!rows.length) {
-    list.innerHTML = `<li class="card" style="cursor:default">没有匹配样本。可取消「仅看多源综合稿」。</li>`;
+    list.innerHTML = `<li class="card" style="cursor:default">没有匹配样本。可取消「仅看精选样本」。</li>`;
     return;
   }
   if (!state.selectedId || !rows.some((r) => r.id === state.selectedId)) {
@@ -110,7 +109,7 @@ function renderList() {
       <div class="meta">
         <span class="tag accent">${escapeHtml(r.genre)}</span>
         <span class="tag">${escapeHtml(r.region)} · ${escapeHtml(r.indicator)}</span>
-        ${r.merged ? `<span class="tag warn">综合 ${r.source_count} 家</span>` : `<span class="tag">整理稿</span>`}
+        ${r.featured ? `<span class="tag warn">精选</span>` : ""}
       </div>
       <h3>${escapeHtml(r.title)}</h3>
       <p>${escapeHtml(r.summary)}</p>
@@ -131,39 +130,28 @@ function renderDetail() {
   const box = $("detail");
   if (!r) {
     box.className = "detail empty";
-    box.innerHTML = "<p>选择一篇样本查看改写正文。</p>";
+    box.innerHTML = "<p>选择一篇样本查看正文。</p>";
     return;
   }
   box.className = "detail";
-  const sources = (r.source_titles || [])
-    .map(
-      (s) =>
-        `<li>${escapeHtml(s.org)} · ${escapeHtml(s.date)} · ${escapeHtml(s.title)}</li>`
-    )
-    .join("");
   box.innerHTML = `
     <div class="meta" style="margin-bottom:0.7rem">
       <span class="tag accent">${escapeHtml(r.genre)}</span>
       <span class="tag">${escapeHtml(r.publish_date || r.data_ym)}</span>
-      <span class="tag">主骨架：${escapeHtml(r.primary_source)}</span>
     </div>
     <h2>${escapeHtml(r.title)}</h2>
-    <p class="byline">Macro Desk 改写稿 · 学习展示 · 非投资建议</p>
+    <p class="byline">Macro Desk · 研究学习样本</p>
     ${mdLite(r.body_md)}
-    <div class="source-list">
-      <strong>参考来源标题（改写前）</strong>
-      <ul>${sources}</ul>
-    </div>
   `;
 }
 
 function renderStats() {
   const s = state.stats || {};
   $("stats").innerHTML = `
-    <div><dt>可用原文摘要</dt><dd>${s.source_rows ?? "—"}</dd></div>
     <div><dt>展示样本</dt><dd>${s.showcase_notes ?? "—"}</dd></div>
-    <div><dt>多源综合稿</dt><dd>${s.merged_notes ?? "—"}</dd></div>
+    <div><dt>精选样本</dt><dd>${s.featured_notes ?? "—"}</dd></div>
     <div><dt>体裁类别</dt><dd>${Object.keys(s.by_genre || {}).length || "—"}</dd></div>
+    <div><dt>覆盖区域</dt><dd>${Object.keys(s.by_region || {}).length || "—"}</dd></div>
   `;
   $("disclaimer").textContent = s.disclaimer || "";
 }
@@ -178,7 +166,7 @@ async function boot() {
   fillSelect($("genre"), new Set(reports.map((r) => r.genre)));
   fillSelect($("region"), new Set(reports.map((r) => r.region)));
   renderStats();
-  ["q", "genre", "region", "mergedOnly"].forEach((id) => {
+  ["q", "genre", "region", "featuredOnly"].forEach((id) => {
     $(id).addEventListener("input", renderList);
     $(id).addEventListener("change", renderList);
   });

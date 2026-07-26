@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Macro Desk Showcase · 宏观研究样本展厅</title>
-  <meta name="description" content="Macro Desk 技能展示：合并改写后的中国宏观研究样本，按体裁分类浏览。" />
+  <meta name="description" content="Macro Desk 技能展示：中国宏观研究样本，按体裁分类浏览。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -18,8 +18,7 @@
       <p class="brand">Macro Desk</p>
       <h1>宏观研究样本展厅</h1>
       <p class="lede">
-        把华泰、华创、国泰海通同题公开摘要合并去重，以华泰骨架为主改写成可展示的学习稿——
-        这是 <a href="https://github.com/MinjieDING/macro-desk">macro-desk</a> 技能的工作样例，不是券商研报转载。
+        这是 <a href="https://github.com/MinjieDING/macro-desk">macro-desk</a> 技能的工作样例。
       </p>
       <div class="hero-actions">
         <a class="btn primary" href="#gallery">浏览样本</a>
@@ -48,8 +47,8 @@
         </select>
       </label>
       <label class="check">
-        <input id="mergedOnly" type="checkbox" checked />
-        <span>仅看多源综合稿</span>
+        <input id="featuredOnly" type="checkbox" checked />
+        <span>仅看精选样本</span>
       </label>
       <p class="filter-hint" id="countHint"></p>
     </aside>
@@ -57,7 +56,7 @@
     <section class="content">
       <ul class="card-list" id="list"></ul>
       <article class="detail empty" id="detail">
-        <p>选择左侧一篇样本查看改写正文。</p>
+        <p>选择左侧一篇样本查看正文。</p>
       </article>
     </section>
   </main>

@@ -21,12 +21,12 @@ Cursor Agent Skill：按中国宏观数据发布节奏，自动起草：
 
 ## 样本展厅
 
-同题多券商摘要合并改写后的浏览站（按体裁分类）：
+按体裁分类的宏观研究样本站：
 
 - 仓库内路径：[`showcase/`](./showcase/)
 - 在线预览（启用 Pages 后）：https://minjieding.github.io/macro-desk/showcase/
 
-说明：展厅内容为学习演示稿，不冒充券商研报。
+这是 macro-desk 技能的工作样例。
 
 ## 快速安装
 
