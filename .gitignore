@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local secrets — never commit
+.env
+.env.*
+*.pem
+cookies.txt
+**/cookies.txt
+**/token*
+**/*secret*
+
+# Private drafts / scraped research
+AI草稿/
+**/AI草稿/
+*.csv
+*.xlsx
+_checkpoint*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
