@@ -19,6 +19,15 @@ Cursor Agent Skill：按中国宏观数据发布节奏，自动起草：
 
 取数优先用 [`meshare`](https://pypi.org/project/meshare/)；失败则标 `【待核实】`，不编造数字。
 
+## 样本展厅
+
+同题多券商摘要合并改写后的浏览站（按体裁分类）：
+
+- 仓库内路径：[`showcase/`](./showcase/)
+- 在线预览（启用 Pages 后）：https://minjieding.github.io/macro-desk/showcase/
+
+说明：展厅内容为学习演示稿，不冒充券商研报。
+
 ## 快速安装
 
 ### 方式 A：克隆后拷到全局 skills
@@ -91,17 +100,13 @@ your-project/.cursor/skills/macro-desk/
 
 ```text
 macro-desk/
-├── SKILL.md                 # Agent 主入口
-├── calendar.md              # 发布窗口与触发规则
-├── data-apis.md             # meshare 接口映射
-├── style.md                 # 文风约束
+├── SKILL.md
+├── calendar.md
+├── data-apis.md
+├── style.md
 ├── templates/
-│   ├── data-preview.md
-│   ├── data-comment.md
-│   ├── thematic.md
-│   └── weekly.md
 ├── examples/
-│   └── sample-run-summary.md
+├── showcase/                # 合并改写样本展厅（静态站）
 ├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
