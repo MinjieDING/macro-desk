@@ -91,7 +91,7 @@ your-project/.cursor/skills/macro-desk/
 
 ```text
 macro-desk/
-├── SKILL.md                 # Agent 主入口（必读）
+├── SKILL.md                 # Agent 主入口
 ├── calendar.md              # 发布窗口与触发规则
 ├── data-apis.md             # meshare 接口映射
 ├── style.md                 # 文风约束
@@ -104,41 +104,8 @@ macro-desk/
 │   └── sample-run-summary.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── README.md
-└── .gitignore
+└── README.md
 ```
-
-## 发布到 GitHub（维护者）
-
-本目录本身就是 skill 根目录（`SKILL.md` 在仓库根）。创建空仓库后：
-
-```powershell
-cd $HOME\.cursor\skills\macro-desk
-git init
-git add .
-git status   # 确认没有 cookies / 私人草稿
-git commit -m "Initial commit: macro-desk Cursor skill"
-git branch -M main
-git remote add origin https://github.com/MinjieDING/macro-desk.git
-git push -u origin main
-```
-
-建议仓库描述：
-
-```text
-Cursor Agent Skill for drafting China macro research notes (data comments, thematic briefs, weekly).
-```
-
-Topics 可加：`cursor` · `agent-skills` · `macroeconomics` · `china-macro` · `meshare`
-
-公开仓库：https://github.com/MinjieDING/macro-desk
-
-## 公开分享时请不要上传
-
-- Cookie / token / `.env`
-- 未授权的券商研报原文
-- 私人数据草稿（`AI草稿/`）
-- 本机绝对路径配置
 
 ## 免责声明
 
