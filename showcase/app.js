@@ -1,15 +1,77 @@
-/* Macro Desk Showcase */
+/* Macro Desk Showcase — bilingual */
+
+const I18N = {
+  zh: {
+    title: "宏观研究样本展厅",
+    docTitle: "Macro Desk Showcase · 宏观研究样本展厅",
+    lede: '这是 <a href="https://github.com/MinjieDING/macro-desk">macro-desk</a> 技能的工作样例。展示样本覆盖 <strong>2025年6月～2026年7月初</strong>。',
+    browse: "浏览样本",
+    skill: "Skill 仓库",
+    search: "搜索",
+    searchPh: "标题 / 指标 / 主题",
+    genre: "体裁",
+    genreAll: "全部体裁",
+    region: "区域",
+    regionAll: "全部区域",
+    featured: "仅看精选样本",
+    count: (n) => `当前 ${n} 篇`,
+    emptyList: "没有匹配样本。可取消「仅看精选样本」。",
+    emptyDetail: "选择左侧一篇样本查看正文。",
+    byline: "Macro Desk · 研究学习样本",
+    featuredTag: "精选",
+    statNotes: "展示样本",
+    statFeatured: "精选样本",
+    statGenres: "体裁类别",
+    statRegions: "覆盖区域",
+    loadFail: (m) => `加载失败：${m}`,
+  },
+  en: {
+    title: "Macro Research Showcase",
+    docTitle: "Macro Desk Showcase · Macro Research Samples",
+    lede: 'This is a working sample of the <a href="https://github.com/MinjieDING/macro-desk">macro-desk</a> skill. Samples cover <strong>Jun 2025 – early Jul 2026</strong>.',
+    browse: "Browse samples",
+    skill: "Skill repo",
+    search: "Search",
+    searchPh: "Title / indicator / theme",
+    genre: "Genre",
+    genreAll: "All genres",
+    region: "Region",
+    regionAll: "All regions",
+    featured: "Featured only",
+    count: (n) => `${n} notes`,
+    emptyList: "No matches. Try turning off “Featured only”.",
+    emptyDetail: "Select a sample on the left to read the note.",
+    byline: "Macro Desk · research learning sample",
+    featuredTag: "Featured",
+    statNotes: "Samples",
+    statFeatured: "Featured",
+    statGenres: "Genres",
+    statRegions: "Regions",
+    loadFail: (m) => `Failed to load: ${m}`,
+  },
+};
 
 const state = {
-  reports: [],
-  stats: null,
+  lang: localStorage.getItem("macro-desk-lang") || "zh",
+  reportsZh: [],
+  reportsEn: [],
+  statsZh: null,
+  statsEn: null,
   selectedId: null,
 };
 
 const $ = (id) => document.getElementById(id);
+const t = () => I18N[state.lang];
+
+function reports() {
+  return state.lang === "en" ? state.reportsEn : state.reportsZh;
+}
+function stats() {
+  return state.lang === "en" ? state.statsEn : state.statsZh;
+}
 
 function mdLite(md) {
-  const lines = md.split("\n");
+  const lines = (md || "").split("\n");
   let html = "";
   let inUl = false;
   const closeUl = () => {
@@ -37,11 +99,7 @@ function mdLite(md) {
       html += `<li>${escapeHtml(line.slice(2))}</li>`;
       continue;
     }
-    if (line.startsWith("---")) {
-      closeUl();
-      continue;
-    }
-    if (line.startsWith("*") && line.endsWith("*")) {
+    if (line.startsWith("---") || (line.startsWith("*") && line.endsWith("*"))) {
       closeUl();
       continue;
     }
@@ -60,11 +118,31 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
-function fillSelect(el, values) {
+function applyUi() {
+  const ui = t();
+  document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+  document.title = ui.docTitle;
+  $("ui-title").textContent = ui.title;
+  $("ui-lede").innerHTML = ui.lede;
+  $("ui-browse").textContent = ui.browse;
+  $("ui-skill").textContent = ui.skill;
+  $("ui-search-label").textContent = ui.search;
+  $("q").placeholder = ui.searchPh;
+  $("ui-genre-label").textContent = ui.genre;
+  $("ui-region-label").textContent = ui.region;
+  $("ui-featured").textContent = ui.featured;
+  $("langZh").classList.toggle("active", state.lang === "zh");
+  $("langEn").classList.toggle("active", state.lang === "en");
+}
+
+function fillSelect(el, values, allLabel) {
   const cur = el.value;
-  const keep = el.querySelector("option").outerHTML;
-  el.innerHTML = keep;
-  [...values].sort().forEach((v) => {
+  el.innerHTML = "";
+  const opt0 = document.createElement("option");
+  opt0.value = "";
+  opt0.textContent = allLabel;
+  el.appendChild(opt0);
+  [...values].sort((a, b) => String(a).localeCompare(String(b))).forEach((v) => {
     const opt = document.createElement("option");
     opt.value = v;
     opt.textContent = v;
@@ -78,7 +156,7 @@ function filtered() {
   const genre = $("genre").value;
   const region = $("region").value;
   const featuredOnly = $("featuredOnly").checked;
-  return state.reports.filter((r) => {
+  return reports().filter((r) => {
     if (featuredOnly && !r.featured) return false;
     if (genre && r.genre !== genre) return false;
     if (region && r.region !== region) return false;
@@ -89,12 +167,15 @@ function filtered() {
 }
 
 function renderList() {
+  const ui = t();
   const rows = filtered();
-  $("countHint").textContent = `当前 ${rows.length} 篇`;
+  $("countHint").textContent = ui.count(rows.length);
   const list = $("list");
   list.innerHTML = "";
   if (!rows.length) {
-    list.innerHTML = `<li class="card" style="cursor:default">没有匹配样本。可取消「仅看精选样本」。</li>`;
+    list.innerHTML = `<li class="card" style="cursor:default">${escapeHtml(ui.emptyList)}</li>`;
+    $("detail").className = "detail empty";
+    $("detail").innerHTML = `<p>${escapeHtml(ui.emptyDetail)}</p>`;
     return;
   }
   if (!state.selectedId || !rows.some((r) => r.id === state.selectedId)) {
@@ -109,7 +190,7 @@ function renderList() {
       <div class="meta">
         <span class="tag accent">${escapeHtml(r.genre)}</span>
         <span class="tag">${escapeHtml(r.region)} · ${escapeHtml(r.indicator)}</span>
-        ${r.featured ? `<span class="tag warn">精选</span>` : ""}
+        ${r.featured ? `<span class="tag warn">${escapeHtml(ui.featuredTag)}</span>` : ""}
       </div>
       <h3>${escapeHtml(r.title)}</h3>
       <p>${escapeHtml(r.summary)}</p>
@@ -117,7 +198,6 @@ function renderList() {
     btn.addEventListener("click", () => {
       state.selectedId = r.id;
       renderList();
-      renderDetail();
     });
     li.appendChild(btn);
     list.appendChild(li);
@@ -126,11 +206,12 @@ function renderList() {
 }
 
 function renderDetail() {
-  const r = state.reports.find((x) => x.id === state.selectedId);
+  const ui = t();
+  const r = reports().find((x) => x.id === state.selectedId);
   const box = $("detail");
   if (!r) {
     box.className = "detail empty";
-    box.innerHTML = "<p>选择一篇样本查看正文。</p>";
+    box.innerHTML = `<p>${escapeHtml(ui.emptyDetail)}</p>`;
     return;
   }
   box.className = "detail";
@@ -140,39 +221,64 @@ function renderDetail() {
       <span class="tag">${escapeHtml(r.publish_date || r.data_ym)}</span>
     </div>
     <h2>${escapeHtml(r.title)}</h2>
-    <p class="byline">Macro Desk · 研究学习样本</p>
+    <p class="byline">${escapeHtml(ui.byline)}</p>
     ${mdLite(r.body_md)}
   `;
 }
 
 function renderStats() {
-  const s = state.stats || {};
+  const ui = t();
+  const s = stats() || {};
   $("stats").innerHTML = `
-    <div><dt>展示样本</dt><dd>${s.showcase_notes ?? "—"}</dd></div>
-    <div><dt>精选样本</dt><dd>${s.featured_notes ?? "—"}</dd></div>
-    <div><dt>体裁类别</dt><dd>${Object.keys(s.by_genre || {}).length || "—"}</dd></div>
-    <div><dt>覆盖区域</dt><dd>${Object.keys(s.by_region || {}).length || "—"}</dd></div>
+    <div><dt>${escapeHtml(ui.statNotes)}</dt><dd>${s.showcase_notes ?? "—"}</dd></div>
+    <div><dt>${escapeHtml(ui.statFeatured)}</dt><dd>${s.featured_notes ?? "—"}</dd></div>
+    <div><dt>${escapeHtml(ui.statGenres)}</dt><dd>${Object.keys(s.by_genre || {}).length || "—"}</dd></div>
+    <div><dt>${escapeHtml(ui.statRegions)}</dt><dd>${Object.keys(s.by_region || {}).length || "—"}</dd></div>
   `;
   $("disclaimer").textContent = s.disclaimer || "";
 }
 
+function refreshSelects() {
+  const ui = t();
+  const rs = reports();
+  fillSelect($("genre"), new Set(rs.map((r) => r.genre)), ui.genreAll);
+  fillSelect($("region"), new Set(rs.map((r) => r.region)), ui.regionAll);
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  localStorage.setItem("macro-desk-lang", lang);
+  applyUi();
+  refreshSelects();
+  renderStats();
+  renderList();
+}
+
 async function boot() {
-  const [reports, stats] = await Promise.all([
+  applyUi();
+  const [reportsZh, statsZh, reportsEn, statsEn] = await Promise.all([
     fetch("./data/reports.json").then((r) => r.json()),
     fetch("./data/stats.json").then((r) => r.json()),
+    fetch("./data/reports.en.json").then((r) => r.json()),
+    fetch("./data/stats.en.json").then((r) => r.json()),
   ]);
-  state.reports = reports;
-  state.stats = stats;
-  fillSelect($("genre"), new Set(reports.map((r) => r.genre)));
-  fillSelect($("region"), new Set(reports.map((r) => r.region)));
-  renderStats();
+  state.reportsZh = reportsZh;
+  state.statsZh = statsZh;
+  state.reportsEn = reportsEn;
+  state.statsEn = statsEn;
+
+  $("langZh").addEventListener("click", () => setLang("zh"));
+  $("langEn").addEventListener("click", () => setLang("en"));
   ["q", "genre", "region", "featuredOnly"].forEach((id) => {
     $(id).addEventListener("input", renderList);
     $(id).addEventListener("change", renderList);
   });
+
+  refreshSelects();
+  renderStats();
   renderList();
 }
 
 boot().catch((err) => {
-  $("list").innerHTML = `<li class="card">加载失败：${escapeHtml(err.message)}</li>`;
+  $("list").innerHTML = `<li class="card">${escapeHtml(t().loadFail(err.message))}</li>`;
 });

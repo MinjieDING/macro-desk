@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Macro Desk Showcase · 宏观研究样本展厅</title>
-  <meta name="description" content="Macro Desk 技能展示：中国宏观研究样本，按体裁分类浏览。" />
+  <title>Macro Desk Showcase</title>
+  <meta name="description" content="Macro Desk skill showcase: China macro research samples by genre." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -15,42 +15,44 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <p class="brand">Macro Desk</p>
-      <h1>宏观研究样本展厅</h1>
-      <p class="lede">
-        这是 <a href="https://github.com/MinjieDING/macro-desk">macro-desk</a> 技能的工作样例。
-        展示样本覆盖 <strong>2025年6月～2026年7月初</strong>。
-        若要问答交互，请启动本地 Agent 入口（见仓库说明 / <code>macro-desk-agent</code>）。
-      </p>
+      <div class="hero-top">
+        <p class="brand">Macro Desk</p>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="langZh" class="lang-btn active" data-lang="zh">中文</button>
+          <button type="button" id="langEn" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 id="ui-title">宏观研究样本展厅</h1>
+      <p class="lede" id="ui-lede"></p>
       <div class="hero-actions">
-        <a class="btn primary" href="#gallery">浏览样本</a>
-        <a class="btn ghost" href="https://github.com/MinjieDING/macro-desk" target="_blank" rel="noopener">Skill 仓库</a>
+        <a class="btn primary" href="#gallery" id="ui-browse">浏览样本</a>
+        <a class="btn ghost" href="https://github.com/MinjieDING/macro-desk" target="_blank" rel="noopener" id="ui-skill">Skill 仓库</a>
       </div>
       <dl class="stats" id="stats"></dl>
     </div>
   </header>
 
   <main id="gallery" class="layout">
-    <aside class="filters" aria-label="筛选">
+    <aside class="filters" aria-label="Filters">
       <label>
-        <span>搜索</span>
-        <input id="q" type="search" placeholder="标题 / 指标 / 主题" />
+        <span id="ui-search-label">搜索</span>
+        <input id="q" type="search" />
       </label>
       <label>
-        <span>体裁</span>
+        <span id="ui-genre-label">体裁</span>
         <select id="genre">
-          <option value="">全部体裁</option>
+          <option value="" id="ui-genre-all">全部体裁</option>
         </select>
       </label>
       <label>
-        <span>区域</span>
+        <span id="ui-region-label">区域</span>
         <select id="region">
-          <option value="">全部区域</option>
+          <option value="" id="ui-region-all">全部区域</option>
         </select>
       </label>
       <label class="check">
         <input id="featuredOnly" type="checkbox" checked />
-        <span>仅看精选样本</span>
+        <span id="ui-featured">仅看精选样本</span>
       </label>
       <p class="filter-hint" id="countHint"></p>
     </aside>
@@ -58,14 +60,14 @@
     <section class="content">
       <ul class="card-list" id="list"></ul>
       <article class="detail empty" id="detail">
-        <p>选择左侧一篇样本查看正文。</p>
+        <p id="ui-empty-detail">选择左侧一篇样本查看正文。</p>
       </article>
     </section>
   </main>
 
   <footer class="footer">
     <p id="disclaimer"></p>
-    <p>
+    <p id="ui-powered">
       Powered by <a href="https://github.com/MinjieDING/macro-desk">Macro Desk</a>
       · Data via <a href="https://pypi.org/project/meshare/">meshare</a>-ready workflow
     </p>
