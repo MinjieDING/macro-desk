@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Macro Desk Showcase</title>
+  <meta name="description" content="Macro Desk skill showcase: China macro research samples by genre." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <p class="brand">Macro Desk</p>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="langZh" class="lang-btn active" data-lang="zh">中文</button>
+          <button type="button" id="langEn" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+      <h1 id="ui-title">宏观研究样本展厅</h1>
+      <p class="lede" id="ui-lede"></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#gallery" id="ui-browse">浏览样本</a>
+        <a class="btn ghost" href="https://github.com/MinjieDING/macro-desk" target="_blank" rel="noopener" id="ui-skill">Skill 仓库</a>
+      </div>
+      <dl class="stats" id="stats"></dl>
+    </div>
+  </header>
+
+  <main id="gallery" class="layout">
+    <aside class="filters" aria-label="Filters">
+      <label>
+        <span id="ui-search-label">搜索</span>
+        <input id="q" type="search" />
+      </label>
+      <label>
+        <span id="ui-genre-label">体裁</span>
+        <select id="genre">
+          <option value="" id="ui-genre-all">全部体裁</option>
+        </select>
+      </label>
+      <label>
+        <span id="ui-region-label">区域</span>
+        <select id="region">
+          <option value="" id="ui-region-all">全部区域</option>
+        </select>
+      </label>
+      <label class="check">
+        <input id="featuredOnly" type="checkbox" checked />
+        <span id="ui-featured">仅看精选样本</span>
+      </label>
+      <p class="filter-hint" id="countHint"></p>
+    </aside>
+
+    <section class="content">
+      <ul class="card-list" id="list"></ul>
+      <article class="detail empty" id="detail">
+        <p id="ui-empty-detail">选择左侧一篇样本查看正文。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="disclaimer"></p>
+    <p id="ui-powered">
+      Powered by <a href="https://github.com/MinjieDING/macro-desk">Macro Desk</a>
+      · Data via <a href="https://pypi.org/project/meshare/">meshare</a>-ready workflow
+    </p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
